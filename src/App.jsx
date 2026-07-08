@@ -46,8 +46,8 @@ const galleryImages = [
 const quizData = [
   { q: 'أول مرة شفتك فيها كانت على؟', options: ['انستغرام', 'فيس بوك', 'سناب شات', 'تويتر'], answer: 0 },
   { q: 'ما هو لوني المفضل؟', options: ['أحمر', 'أسود', 'أزرق', 'بنفسجي'], answer: 3 },
-  { q: 'أي الهدايا أحبها أكثر؟', options: ['ورود', 'شوكولاتة', 'خاتم', 'كتاب'], answer: 2 },
-  { q: 'أكثر شيء نحب نعمله سوى؟', options: ['نتكلم ساعات', 'نلعب أونلاين', 'نتفرج فيلم', 'نسولف'], answer: 0 },
+  { q: 'أي هدية أحبها أكثر؟', options: ['ورود', 'شوكولاتة', 'خاتم', 'كتاب'], answer: 2 },
+  { q: 'أكثر شيء نحب فعله سوياً؟', options: ['نتكلم ساعات', 'نلعب أونلاين', 'نتفرج فيلم', 'نسولف'], answer: 0 },
   { q: 'أول رسالة بينا كانت على؟', options: ['انستغرام', 'سناب شات', 'واتساب', 'تيليجرام'], answer: 2 },
 ]
 
@@ -62,9 +62,9 @@ const loveMessages = [
 const poems = [
   { title: 'يا ميار', verses: ['يا ميار يا أجمل الأسماء', 'في قلبي لكِ ألف رجاء', 'أن تكوني لي سنداً وسماء', 'وأن تبقى حياتي بكِ خضراء'] },
   { title: 'عيناكِ', verses: ['عيناكِ يا ميار بحر من سحر', 'فيه غرقت من دون حذر', 'وفي ضحكتكِ دنيا من قمر', 'تكتمل روعة العمر'] },
-  { title: 'حكاية حب', verses: ['كتبتنا الأيام قصة عشق', 'تتحدث عن حبيبين في طريق', 'جمعتهما الأقدار بطيف', 'فكان اللقاء أعظم مخلوق'] },
+  { title: 'حكاية حب', verses: ['كتبت لنا الأيام قصة عشق', 'تجمع روحينا في درب واحد', 'جمعتنا الأقدار بلقاء الصدف', 'فصرت أنتِ أجمل ما في الوجود'] },
   { title: 'نبض', verses: ['أنتِ نبضي الذي لا يتوقف', 'وأنتِ حلمي الذي لا يتحقق', 'إلا عندما تكونين بقربي', 'فيكِ تكتمل كل أمنية'] },
-  { title: 'لأنكِ أنتِ', verses: ['لأنكِ أنتِ، أصبح عمري وردة', 'تتفتح كل صباح بحب جديد', 'لأنكِ أنتِ، صارت الدنيا جميلة', 'وصار القلب ينبض بعمق السعید'] },
+  { title: 'لأنكِ أنتِ', verses: ['لأنكِ أنتِ، أصبح عمري وردة', 'تتفتح كل صباح بحب جديد', 'لأنكِ أنتِ، صارت الدنيا جميلة', 'وصار القلب ينبض بعمق السعيد'] },
   { title: 'إلى حبيبتي', verses: ['يا من ملكتِ قلبي بجمال الروح', 'يا من أضاءت حياتي كالفصول', 'أحبكِ حباً ليس له حدود', 'يكبر مع الأيام مثل الزهور'] },
 ]
 
@@ -242,7 +242,7 @@ function HeartCatcher() {
     const id = Date.now() + Math.random()
     setItems((p) => [...p, { id, x: Math.random() * 85 + 5, emoji: Math.random() > 0.25 ? ['❤️','💖','💕','💗'][Math.floor(Math.random()*4)] : '⭐' }].slice(-25))
   }, [])
-  const start = () => { setScore(0); setItems([]); setGameOver(false); gameRef.current = true; spawn(); timerRef.current = setInterval(() => { if (gameRef.current) spawn() }, 700); setTimeout(() => { gameRef.current = false; clearInterval(timerRef.current); setGameOver(true) }, 15000) }
+  const start = () => { clearInterval(timerRef.current); setScore(0); setItems([]); setGameOver(false); gameRef.current = true; spawn(); timerRef.current = setInterval(() => { if (gameRef.current) spawn() }, 700); setTimeout(() => { gameRef.current = false; clearInterval(timerRef.current); setGameOver(true) }, 15000) }
   const catchItem = (id, emoji) => { if (gameOver) return; setItems((p) => p.filter((i) => i.id !== id)); if (emoji !== '⭐') setScore((s) => s + 1) }
   useEffect(() => () => { clearInterval(timerRef.current); gameRef.current = false }, [])
   return (
@@ -291,7 +291,7 @@ function TicTacLove() {
   const reset = () => { setBoard(Array(9).fill(null)); setTurn(true); setWinner(null) }
   return (
     <div className="game-card">
-      <div className="game-icon">❌⭕</div><h3 className="game-title">تيك تاك لوف</h3><p className="game-desc">حافظي على الموقع ده خاصه اللعبه دي عشان هنلعبها سوا يوم من الايام </p>
+      <div className="game-icon">❌⭕</div><h3 className="game-title">تيك تاك لوف</h3><p className="game-desc">هذه اللعبة خاصة بنا يا ميار، سنلعبها معاً قريباً</p>
       <div className="tictac-board">{board.map((cell, i) => (<button key={i} className={`tictac-cell ${cell ? 'tictac-taken' : ''}`} onClick={() => move(i)}>{cell || ''}</button>))}</div>
       {winner && (<div className="meter-win" style={{ marginTop: '1rem' }}>{winner === 'draw' ? 'تعادل! كما نحن دائماً 🥰' : winner === '❤️' ? 'فزتي! أنتِ البطلة 🎉' : 'فزت أنا! قبليني 💋'}<button className="game-btn" style={{ marginTop: '0.6rem', display: 'block', marginInline: 'auto' }} onClick={reset}>🔄 إعادة</button></div>)}
       {!winner && <p style={{ color: '#a89bb5', fontSize: '0.85rem', marginTop: '0.6rem' }}>دور: {turn ? '❤️ ميار' : '💋 أنا'}</p>}
@@ -516,8 +516,8 @@ function App() {
             <div className="story-content">
               <h3>يا ميار...</h3>
               <p>من أول مرة كلمتك، حسيت بشيء مختلف. ضحكتكِ من ورا الشاشة نورت حياتي، وكل رسالة منكِ بتخليني أعيش أجمل لحظاتي.</p>
-              <p>يمكن ما تقابلنا بالواقع، لكن قلبي حس بيك من أول يوم. أنتِ مش بس حبيبتي على النت، أنتِ حبيبة قلبي وروحي، وأجمل جزء في حياتي.</p>
-              <p>بنتظر اليوم اللي نقابل فيه وجهاً لوجه، ونعيش أحلامنا سوى. بعدها ما رح نفترق أبداً يا ميار.</p>
+              <p>يمكن لم نلتقِ في الواقع بعد، لكن قلبي حسّ فيكِ من أول يوم. أنتِ مش بس حبيبتي على الإنترنت، أنتِ حبيبة قلبي وروحي، وأجمل جزء في حياتي.</p>
+              <p>أنتظر اليوم الذي نلتقي فيه وجهاً لوجه، ونعيش أحلامنا سوياً. بعدها ما رح نفترق أبداً يا ميار.</p>
               <div className="quote-box">"يا ميار، المسافة ما تفرق بين قلوبنا. أنتِ أقرب إلي من أي حد، حتى لو بينا بحار."</div>
             </div>
           </div>
