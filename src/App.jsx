@@ -499,7 +499,7 @@ function App() {
         <div className="hero-glow" /><div className="hero-stars" />
         <div className="hero-lights"><span /><span /><span /><span /><span /><span /></div>
         <p className="hero-subtitle">To My Beloved</p>
-        <h1 className="hero-title">{'Mayar'.split('').map((c, i) => (<span key={i} className="hero-char" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>{c}</span>))}</h1>
+        <h1 className="hero-title" dir="ltr">{'Mayar'.split('').map((c, i) => (<span key={i} className="hero-char" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>{c}</span>))}</h1>
         <p className="hero-title-arabic">لميار</p>
         <p className="hero-description">
           <TypingText text="هذا الموقع أهديه إليكِ يا أجمل ما في حياتي، كل بكسل فيه كتب بحب لا ينتهي" />
